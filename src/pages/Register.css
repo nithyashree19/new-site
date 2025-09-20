@@ -1,0 +1,379 @@
+/* Register Page Styles */
+
+.register-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1a1f2e 0%, #2d3748 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+}
+
+.register-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    max-width: 1200px;
+    width: 100%;
+    align-items: start;
+}
+
+.register-card {
+    background: linear-gradient(135deg, #2d3748, #4a5568);
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(31, 157, 255, 0.2);
+    overflow: hidden;
+}
+
+.register-header {
+    background: linear-gradient(135deg, var(--color-accent, #007bff), var(--color-accent-alt, #20c997));
+    color: white;
+    padding: 2rem;
+    text-align: center;
+}
+
+.logo-section h1 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.8rem;
+    font-weight: 700;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.logo-section p {
+    margin: 0;
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.register-form {
+    padding: 2.5rem;
+    background: transparent;
+}
+
+.register-form h2 {
+    margin: 0 0 2rem 0;
+    color: #e2e8f0;
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-align: center;
+    background: linear-gradient(90deg, var(--color-accent), var(--color-accent-alt));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #e2e8f0;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 0.875rem 1rem;
+    border: 1px solid rgba(31, 157, 255, 0.3);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+    background: rgba(74, 85, 104, 0.4);
+    color: #e2e8f0;
+    box-sizing: border-box;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgba(31, 157, 255, 0.1);
+}
+
+.form-group input.error,
+.form-group textarea.error {
+    border-color: #dc3545;
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.1);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #a0aec0;
+}
+
+.password-input {
+    position: relative;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 0.25rem;
+    border-radius: 4px;
+    transition: background 0.2s ease;
+}
+
+.password-toggle:hover {
+    background: rgba(31, 157, 255, 0.1);
+}
+
+.error-message {
+    display: block;
+    color: #dc3545;
+    font-size: 0.8rem;
+    margin-top: 0.5rem;
+    font-weight: 500;
+}
+
+.terms-section {
+    margin: 2rem 0;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: flex-start;
+    cursor: pointer;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: #a0aec0;
+}
+
+.checkbox-label input[type="checkbox"] {
+    margin-right: 0.75rem;
+    margin-top: 0.1rem;
+    width: auto;
+}
+
+.checkbox-label a {
+    color: var(--color-accent);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.checkbox-label a:hover {
+    text-decoration: underline;
+}
+
+.register-btn {
+    width: 100%;
+    padding: 1rem 2rem;
+    background: linear-gradient(135deg, var(--color-accent), var(--color-accent-alt));
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 12px rgba(31, 157, 255, 0.3);
+}
+
+.register-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(31, 157, 255, 0.4);
+}
+
+.register-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.register-btn.loading {
+    position: relative;
+    color: transparent;
+}
+
+.register-btn.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px;
+    height: 20px;
+    border: 2px solid transparent;
+    border-top: 2px solid white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+    100% {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+.login-link {
+    text-align: center;
+    margin-top: 2rem;
+    font-size: 0.9rem;
+    color: #a0aec0;
+}
+
+.login-link a {
+    color: var(--color-accent);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.login-link a:hover {
+    text-decoration: underline;
+}
+
+
+/* Benefits Section */
+
+.register-benefits {
+    background: linear-gradient(135deg, rgba(31, 157, 255, 0.15), rgba(20, 203, 168, 0.18));
+    border: 1px solid rgba(31, 157, 255, 0.3);
+    border-radius: 16px;
+    padding: 2.5rem;
+    height: fit-content;
+}
+
+.register-benefits h3 {
+    margin: 0 0 2rem 0;
+    color: #e2e8f0;
+    font-size: 1.3rem;
+    font-weight: 600;
+    text-align: center;
+    background: linear-gradient(90deg, var(--color-accent), var(--color-accent-alt));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.benefits-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.benefit-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem;
+    background: rgba(74, 85, 104, 0.3);
+    border-radius: 12px;
+    border: 1px solid rgba(31, 157, 255, 0.2);
+    transition: all 0.3s ease;
+}
+
+.benefit-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(31, 157, 255, 0.1);
+}
+
+.benefit-icon {
+    font-size: 1.5rem;
+    background: linear-gradient(135deg, var(--color-accent), var(--color-accent-alt));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    flex-shrink: 0;
+}
+
+.benefit-text h4 {
+    margin: 0 0 0.5rem 0;
+    color: #e2e8f0;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.benefit-text p {
+    margin: 0;
+    color: #a0aec0;
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+
+/* Mobile Responsive */
+
+@media (max-width: 1024px) {
+    .register-container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        max-width: 600px;
+    }
+    .register-benefits {
+        order: -1;
+    }
+}
+
+@media (max-width: 768px) {
+    .register-page {
+        padding: 1rem 0.5rem;
+    }
+    .register-form {
+        padding: 2rem 1.5rem;
+    }
+    .register-header {
+        padding: 1.5rem;
+    }
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+    .register-benefits {
+        padding: 2rem 1.5rem;
+    }
+    .benefit-item {
+        padding: 0.75rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .register-form {
+        padding: 1.5rem 1rem;
+    }
+    .register-header {
+        padding: 1rem;
+    }
+    .logo-section h1 {
+        font-size: 1.5rem;
+    }
+    .register-benefits {
+        padding: 1.5rem 1rem;
+    }
+}
+
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .register-btn,
+    .benefit-item {
+        transition: none;
+    }
+    @keyframes spin {
+        0%,
+        100% {
+            transform: translate(-50%, -50%) rotate(0deg);
+        }
+    }
+}

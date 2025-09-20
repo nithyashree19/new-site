@@ -1,0 +1,154 @@
+/* =============================
+   SDQ Electronics Theme Tokens
+   ============================= */
+:root {
+  /* Palette - Electronic / Neon */
+  --color-bg: #0b1018;
+  --color-bg-alt: #121b29;
+  --color-surface: #182335;
+  --color-surface-alt: #1f2e45;
+  --color-border: #28405c;
+  --color-border-soft: #223247;
+  --color-accent: #1f9dff;
+  --color-accent-glow: #33b8ff;
+  --color-accent-alt: #14cba8;
+  --color-danger: #ff4d4f;
+  --color-warning: #ffb020;
+  --color-success: #3ddc97;
+  --color-text: #e4eef7;
+  --color-text-soft: #9fb3c8;
+  --color-text-faint: #6e8094;
+  --gradient-accent: linear-gradient(135deg,#1f9dff 0%,#14cba8 100%);
+  --gradient-surface: linear-gradient(145deg,#1a2738 0%,#142030 60%,#101a27 100%);
+  --gradient-glow: radial-gradient(circle at 30% 20%, rgba(31,157,255,.25), transparent 60%), radial-gradient(circle at 80% 70%, rgba(20,203,168,.18), transparent 65%);
+
+  /* Shadows */
+  --shadow-sm: 0 2px 4px -1px rgba(0,0,0,.4), 0 1px 2px rgba(0,0,0,.35);
+  --shadow-md: 0 6px 16px -4px rgba(0,0,0,.55), 0 4px 6px -2px rgba(0,0,0,.45);
+  --shadow-lg: 0 12px 32px -6px rgba(0,0,0,.65), 0 8px 12px -4px rgba(0,0,0,.55);
+  --shadow-glow: 0 0 0 1px rgba(31,157,255,.35), 0 0 14px -2px rgba(31,157,255,.55);
+
+  /* Typography */
+  --font-sans: 'Inter', 'Segoe UI', system-ui, Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', Menlo, monospace;
+  --text-xs: 11px;
+  --text-sm: 13px;
+  --text-md: 15px;
+  --text-lg: 18px;
+  --text-xl: 22px;
+  --line: 1.55;
+
+  /* Sizing / Spacing */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-full: 999px;
+  --gap-xs: 4px;
+  --gap-sm: 8px;
+  --gap-md: 14px;
+  --gap-lg: 22px;
+  --gap-xl: 38px;
+
+  /* Transitions */
+  --ease: cubic-bezier(.4,.14,.3,1);
+  --transition: .25s var(--ease);
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--color-bg); 
+  background-image: var(--gradient-glow), repeating-linear-gradient(60deg, rgba(255,255,255,.02) 0 2px, transparent 2px 6px);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+.skip-link { position:absolute; top:-40px; left:0; background:#000; color:#fff; padding:.5rem .9rem; z-index:10000; border-radius:0 0 6px 0; font-size:var(--text-sm); transition:transform .25s var(--ease); }
+.skip-link:focus { top:0; outline:2px solid var(--color-accent); }
+
+a { color: #0d62d1; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.top-nav { position:sticky; top:0; z-index:50; display:flex; align-items:center; justify-content:space-between; padding:.85rem 1.6rem; background:rgba(16,30,46,.72); backdrop-filter: blur(16px) saturate(160%); border-bottom:1px solid var(--color-border-soft); box-shadow:0 2px 8px -4px rgba(0,0,0,.6); }
+.top-nav .brand a { font-size:1.1rem; font-weight:600; letter-spacing:.5px; background:var(--gradient-accent); -webkit-background-clip:text; background-clip:text; color:transparent; text-shadow:0 0 12px rgba(31,157,255,.45); }
+.top-nav .links { display:flex; gap:.75rem; }
+.top-nav a { position:relative; color:var(--color-text-soft); font-weight:500; padding:.45rem .85rem; border-radius:var(--radius-sm); font-size:var(--text-sm); letter-spacing:.4px; transition:var(--transition); }
+.top-nav a:hover { color:var(--color-text); text-decoration:none; }
+.top-nav a:after { content:""; position:absolute; inset:auto 8px 4px 8px; height:2px; background:linear-gradient(90deg,transparent, var(--color-accent), transparent); opacity:0; transform:translateY(4px); transition:var(--transition); }
+.top-nav a:hover:after { opacity:1; transform:translateY(0); }
+
+.main-area { padding: 2rem 1.4rem 3rem; min-height: calc(100vh - 160px); }
+.footer { text-align:center; padding:1.5rem 1rem 2.5rem; font-size:var(--text-sm); color:var(--color-text-faint); background:linear-gradient(180deg, rgba(18,27,41,0) 0%, rgba(18,27,41,.6) 50%, rgba(18,27,41,.9) 100%); border-top:1px solid var(--color-border-soft); }
+
+.container { max-width: 1240px; margin: 0 auto; }
+.page-header { display:flex; align-items:center; justify-content: space-between; margin-bottom:1rem; }
+
+h1 { font-size: clamp(1.8rem, 2.2vw, 2.4rem); margin: 0 0 .75rem; font-weight:600; letter-spacing:.5px; }
+h2 { font-size: clamp(1.25rem,1.6vw,1.6rem); margin: 1.5rem 0 .75rem; font-weight:500; }
+p { line-height: 1.5; }
+.muted { color:#5b6570; font-size:.8rem; }
+
+.actions { display: flex; gap: .75rem; margin-top: 1rem; }
+.btn, button { cursor:pointer; background:var(--gradient-accent); color:#fff; border:0; padding:.7rem 1.05rem; border-radius:var(--radius-md); font-size:var(--text-sm); font-weight:600; letter-spacing:.4px; position:relative; overflow:hidden; isolation:isolate; box-shadow:var(--shadow-sm); transition:var(--transition); }
+.btn:before, button:before { content:""; position:absolute; inset:0; background:linear-gradient(120deg, rgba(255,255,255,.15), rgba(255,255,255,0)); opacity:0; transition:var(--transition); }
+.btn:hover:before, button:hover:before { opacity:1; }
+.btn:hover, button:hover { transform:translateY(-2px); box-shadow:var(--shadow-md); }
+button.secondary, .btn.secondary { background:var(--color-surface-alt); color:var(--color-text-soft); box-shadow:inset 0 0 0 1px var(--color-border); }
+button.secondary:hover, .btn.secondary:hover { color:var(--color-text); box-shadow:inset 0 0 0 1px var(--color-accent); }
+button.link, .link { background:none; border:none; color:var(--color-accent); padding:0; font:inherit; cursor:pointer; font-weight:500; }
+button.link:hover, .link:hover { text-decoration:none; color:var(--color-accent-glow); }
+button.danger, .danger { color:var(--color-danger); }
+
+/* Grid utility left global */
+.grid { display:grid; gap:1.35rem; grid-template-columns: repeat(auto-fill,minmax(240px,1fr)); }
+
+table { width:100%; border-collapse: collapse; background:var(--color-surface); }
+th, td { text-align:left; padding:.65rem .75rem; font-size:var(--text-sm); border-bottom:1px solid var(--color-border-soft); }
+thead th { background:linear-gradient(180deg,#233349,#1a2738); font-weight:600; letter-spacing:.4px; color:var(--color-text-soft); position:sticky; top:0; z-index:2; }
+tbody tr:last-child td { border-bottom:none; }
+tbody tr { transition:var(--transition); }
+tbody tr:hover { background:rgba(31,157,255,.05); }
+.table-wrapper { overflow-x:auto; background:var(--color-surface); border:1px solid var(--color-border); border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); }
+
+.totals-box { margin-top:1.55rem; background:var(--color-surface-alt); padding:1.05rem 1.25rem 1.25rem; border:1px solid var(--color-border); border-radius:var(--radius-lg); max-width:380px; box-shadow:var(--shadow-sm); position:relative; overflow:hidden; }
+.totals-box:before { content:""; position:absolute; inset:0; background:linear-gradient(120deg, rgba(31,157,255,.18), rgba(20,203,168,.12), transparent 70%); opacity:.35; pointer-events:none; }
+.totals-box p { margin:.4rem 0; font-size:var(--text-sm); color:var(--color-text-soft); }
+.totals-box p strong { color:var(--color-text); }
+.totals-box button { margin-top:.95rem; width:100%; }
+
+/* (Modal styles moved to InvoiceModal.css) */
+
+/* (Hero styles moved to Home.css) */
+
+@keyframes drift { from { transform:translateX(0); } to { transform:translateX(-160px); } }
+
+/* Animations & Effects */
+.card, .totals-box, .modal, .btn, button { transition:var(--transition); }
+.focus-outline:focus-visible { outline:2px solid var(--color-accent); outline-offset:2px; }
+
+/* Utility */
+.lead { font-size:var(--text-md); color:var(--color-text-soft); }
+.muted { color:var(--color-text-faint); }
+
+@media (max-width: 640px) {
+  .top-nav { flex-wrap:wrap; gap:.5rem; }
+  .main-area { padding:1rem .75rem; }
+  /* Force single column layout for product listing on very small screens for better readability */
+  .grid.products-grid, .products-grid.grid { grid-template-columns: 1fr !important; }
+  /* fallback for any generic grid (retain previous multi-column behavior for other grids if needed) */
+  .grid { grid-template-columns: repeat(auto-fill,minmax(160px,1fr)); }
+  th, td { font-size:.75rem; }
+}
+
+/* Print specific styling (for invoice) */
+@media print {
+  body { background:#fff; color:#000; }
+  .modal-overlay, .top-nav, .footer, .totals-box button { display:none !important; }
+  .modal { box-shadow:none; width:100%; padding:0; background:#fff; border:none; }
+  table { font-size:12px; background:#fff !important; }
+  th, td { color:#000 !important; border-color:#000 !important; }
+  .totals-box { background:#fff; border:none; box-shadow:none; }
+}

@@ -1,0 +1,3 @@
+/* Table row specific custom overrides could go here if needed */
+.cart-item-remove.danger { color:var(--color-danger); }
+.cart-item-remove.danger:hover { text-decoration:underline; }
